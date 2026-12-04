@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lora;font-style:italic;font-weight:400;src:url(fonts/lora-latin-400-italic.woff2)}
+@font-face{font-family:Lora;font-style:italic;font-weight:700;src:url(fonts/lora-latin-700-italic.woff2)}
+@font-face{font-family:Unb;font-weight:800;src:url(fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(fonts/space-mono-latin-400-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{display:block}
+#cap{position:absolute;transform-origin:50% 50%;left:0;right:0;top:1395px;text-align:center;font-family:Lora;font-style:italic;font-weight:400;
+  font-size:64px;color:#d9d6d0;letter-spacing:.2px;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.7);white-space:nowrap}
+#cap b{font-weight:700;text-shadow:0 0 22px currentColor,0 0 6px rgba(0,0,0,.6)}
+#cap b.g{background:linear-gradient(90deg,#4c8dff,#3fe0c8,#ff9a45,#b57bff,#f8cc1c,#ff4d4d,#f3e7cf);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px rgba(255,255,255,.35))}
+#wm{position:absolute;left:0;right:0;top:1532px;text-align:center;font-family:Mono;font-size:19px;letter-spacing:5px;color:rgba(255,255,255,.16)}
+#title{position:absolute;left:0;right:0;top:820px;text-align:center;font-family:Lora;font-style:italic;font-weight:700;font-size:230px;color:#ffb060;opacity:0;text-shadow:0 0 40px rgba(255,140,40,.8),0 0 120px rgba(255,90,20,.5)}
+#end{display:none;position:absolute;inset:0;background:#0e0d1c;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#logo{width:230px;height:230px;border-radius:56px;box-shadow:0 20px 80px rgba(190,80,240,.35)}
+#word{font-family:Unb;font-weight:800;font-size:92px;margin-top:38px;background:linear-gradient(90deg,#fff 35%,#F5D0FE);-webkit-background-clip:text;background-clip:text;color:transparent}
+#tag{font-family:Lora;font-style:italic;font-size:44px;color:#cfcbe0;margin-top:14px}
+#pill{margin-top:120px;width:500px;height:86px;border-radius:16px;background:#fff;display:flex;align-items:center;padding:0 10px 0 26px;box-sizing:border-box;
+  box-shadow:-6px 0 0 #8B5CF6,6px 0 0 #EC4899;font-family:Lora;font-size:36px;color:#1a1a24;gap:18px}
+#pill .s{flex:1;height:62px;border-radius:12px;background:#15141f;color:#fff;display:flex;align-items:center;padding-left:22px;font-family:system-ui,sans-serif;font-size:30px;gap:14px}
+#pill img{width:62px;height:62px;border-radius:14px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="stage">
+  <div id="cap"></div>
+  <div id="wm">RISE</div>
+  <div id="title">RISE.</div>
+  <div id="end">
+    <img id="logo" src="icon-512.png">
+    <div id="word">Wezy</div>
+    <div id="tag">sag, worauf du lust hast.</div>
+    <div id="pill"><div class="s"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>wezy</div><img src="icon-512.png"></div>
+  </div>
+</div>
+<script type="module" src="fight.js"></script>
+</body></html>
