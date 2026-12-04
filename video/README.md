@@ -1,11 +1,12 @@
-# Wezy – „Sieben“ (Kurzvideo, 1080×1920, 41 s)
+# „Seven Days“ – Kurzvideo (1080×1920, 43 s, 112 BPM)
 
-`wezy-sieben.mp4` – Hochkant-Video im Stil dunkler 3D-Kirchenschiff-Szenen:
-sieben Figuren, jede will etwas (spielen, tanzen, singen, erzählen, raus, wandern),
-keiner macht mit – bis eine fragt „wer ist dabei?“. Endkarte mit Wezy-Logo.
+`seven-days.mp4`: sieben Figuren in einem dunklen Kirchenschiff, jede ein Wochentag
+(Montag bis Sonntag). Pro Takt ein Schnitt und eine Textzeile; am Ende pustet Sonntag
+die Kerze aus, alle stehen zusammen – und Montag kommt wieder.
 
-Musik ist selbst synthetisiert (`quelle/music.py`), keine fremden Audiospuren.
+Musik ist selbst erzeugt (`quelle/song.py`, 112 BPM, d-Moll). Jeder Schnitt liegt auf
+einem Taktanfang, daher passt auch ein anderer Song mit ~112 BPM.
 
 ## Neu rendern
-- `quelle/index.html` + `quelle/scene.js` (three.js 0.170, Fonts Lora/Unbounded/Space Mono via @fontsource)
-- `quelle/shot.js` rendert per Playwright jedes Frame, danach mit ffmpeg zusammenfügen.
+- `quelle/index.html` + `quelle/scene2.js` (three.js 0.170, Fonts Lora + Space Mono via @fontsource)
+- `quelle/shot.js` rendert jedes Frame per Playwright, danach ffmpeg.

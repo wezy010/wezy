@@ -4,7 +4,7 @@ let [,, mode, a, b, out] = process.argv; if (mode === "list") out = b;
   const br = await chromium.launch({ args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', m => console.log('console:', m.text())); p.on('pageerror', e => console.log('ERR', e.message));
-  await p.goto('http://localhost:8765/index.html');
+  await p.goto('http://localhost:8765/' + (process.env.PAGE||'index.html') + '');
   await p.waitForFunction('window.READY === true', null, { timeout: 60000 });
   const el = await p.$('#stage');
   if (mode === 'list') {
