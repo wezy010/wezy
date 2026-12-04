@@ -1,0 +1,130 @@
+import numpy as np, wave
+SR=44100; BPM=128; BEAT=60/BPM
+D=40*BEAT+0.6; N=int(SR*D)
+out=np.zeros((N,2)); rv=np.zeros((N,2))
+rng=np.random.default_rng(11)
+hz=lambda m:440*2**((m-69)/12)
+Bt=lambda b:b*BEAT
+def put(sig,start,pan=0.,send=.25,amp=1.):
+    s=int(start*SR)
+    if s>=N or s+len(sig)<0: return
+    if s<0: sig=sig[-s:]; s=0
+    e=min(N,s+len(sig)); x=sig[:e-s]*amp; l=np.sqrt(.5-pan/2); r=np.sqrt(.5+pan/2)
+    out[s:e,0]+=x*l; out[s:e,1]+=x*r; rv[s:e,0]+=x*l*send; rv[s:e,1]+=x*r*send
+def lp(x,k): return np.convolve(x,np.ones(k)/k,'same')
+def kick(st,amp=1.):
+    n=int(.5*SR); t=np.arange(n)/SR; f=42+110*np.exp(-t*30); s=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*6)
+    s+=rng.standard_normal(n)*np.exp(-t*120)*.2; put(np.tanh(s*1.5),st,0,.03,amp)
+def snare(st,amp=.5):
+    n=int(.35*SR); t=np.arange(n)/SR; nz=np.diff(rng.standard_normal(n+1))*.5
+    s=nz*np.exp(-t*14)+np.sin(2*np.pi*185*t)*np.exp(-t*25)*.8; put(s,st,.05,.35,amp)
+def tom(st,m=45,amp=.5):
+    n=int(.6*SR); t=np.arange(n)/SR; f=hz(m)*(1+.5*np.exp(-t*20)); put(np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*6),st,(m-45)*.05,.4,amp)
+def hat(st,amp=.05):
+    n=int(.05*SR); t=np.arange(n)/SR; put(np.diff(rng.standard_normal(n+1))*np.exp(-t*90),st,.3,.05,amp)
+def crash(st,amp=.18,dur=2.5):
+    n=int(dur*SR); t=np.arange(n)/SR; nz=np.diff(rng.standard_normal(n+1)); nz=nz-lp(nz,3)
+    put(nz*np.exp(-t*1.8),st,-.2,.4,amp)
+def boom(st,amp=.9,dur=3.5):
+    n=int(dur*SR); t=np.arange(n)/SR; f=30+45*np.exp(-t*4); s=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*1.3)
+    s+=lp(rng.standard_normal(n),60)*np.exp(-t*3)*.6; put(np.tanh(s*1.4),st,0,.35,amp)
+def whoosh(st,dur=.18,amp=.25):
+    n=int(dur*SR); t=np.arange(n)/SR; nz=lp(rng.standard_normal(n),6); put(nz*(t/dur)**2,st-dur,0,.2,amp)
+def impact(st,s=1.):
+    whoosh(st,.16,.22*s); kick(st,.8*s); n=int(.4*SR); t=np.arange(n)/SR
+    put(lp(rng.standard_normal(n),3)*np.exp(-t*25)*.8,st,0,.3,.5*s); put(np.sin(2*np.pi*70*t)*np.exp(-t*9),st,0,.2,.6*s)
+def saw(m,n,harm=10):
+    t=np.arange(n)/SR; f=hz(m); return sum(np.sin(2*np.pi*f*k*t+k)/k for k in range(1,harm))
+def stab(ms,st,dur=.35,amp=.12):
+    n=int((dur+.3)*SR); t=np.arange(n)/SR; s=sum(saw(m+d,n,8) for m in ms for d in (-.08,.08))/len(ms)
+    e=np.exp(-t*4)*np.minimum(1,t/.005); e[int(dur*SR):]*=np.exp(-(t[int(dur*SR):]-dur)*15); put(s*e,st,0,.45,amp)
+def bassn(m,st,dur,amp=.28):
+    n=int(dur*SR); t=np.arange(n)/SR; s=saw(m,n,6); e=np.minimum(1,t/.004)*np.exp(-t*3); e[-300:]*=np.linspace(1,0,300); put(np.tanh(s*1.2)*e,st,0,.03,amp)
+def pad(ms,st,dur,amp=.06,att=.6):
+    n=int(dur*SR); t=np.arange(n)/SR; s=np.zeros(n)
+    for m in ms:
+        for d in (-.07,0,.07): s+=np.sin(2*np.pi*hz(m+d)*t+rng.random()*6)+.3*np.sin(4*np.pi*hz(m+d)*t)+.12*np.sin(6*np.pi*hz(m+d)*t)
+    e=np.minimum(1,t/att)*np.minimum(1,(dur-t)/.5); put(s*e/len(ms),st,0,.7,amp)
+def trem(m,st,dur,amp=.05):
+    n=int(dur*SR); t=np.arange(n)/SR; s=saw(m,n,8)*(.6+.4*np.sin(2*np.pi*12*t))*np.minimum(1,t/dur)**1.5; put(s,st,.2,.5,amp)
+def lead(m,st,dur,amp=.1):
+    n=int((dur+.3)*SR); t=np.arange(n)/SR; f=hz(m)*(1+.007*np.sin(2*np.pi*5.5*t)*np.minimum(1,t/.3)); ph=2*np.pi*np.cumsum(f)/SR
+    s=np.sin(ph)+.5*np.sin(2*ph)+.25*np.sin(3*ph)+.12*np.sin(4*ph); e=np.minimum(1,t/.03); ri=int(dur*SR); e[ri:]*=np.exp(-(t[ri:]-dur)*10); put(s*e,st,-.1,.55,amp)
+def riser(st,dur,amp=.12):
+    n=int(dur*SR); t=np.arange(n)/SR; nz=np.diff(rng.standard_normal(n+1)); put(nz*(t/dur)**3,st,0,.5,amp)
+    f=200+1800*(t/dur)**2; put(np.sin(2*np.pi*np.cumsum(f)/SR)*(t/dur)**2*.3,st,0,.5,amp)
+
+tri=lambda r,q:[r,r+(3 if q=='m' else 4),r+7]
+PROG=[(50,'m'),(46,'M'),(48,'M'),(45,'M')]
+OST=[0,0,3,0,5,0,3,-1]  # bass ostinato (semitones over root, 8ths)
+def groove(b0,b1,full=True,lead_on=False):
+    for bar in range(int(b0)//4,int(b1)//4):
+        r,q=PROG[bar%4]; bs=bar*4
+        stab([x+12 for x in tri(r,q)],Bt(bs),.3,.1); stab([x+12 for x in tri(r,q)],Bt(bs+1.5),.2,.07)
+        pad([x+12 for x in tri(r,q)]+[r+24],Bt(bs),4*BEAT,.04,.2)
+        for e8 in range(8): bassn(r-12+OST[e8]*(1 if q=='m' else 0),Bt(bs+e8*.5),BEAT*.45,.24)
+        for bt in range(4): kick(Bt(bs+bt),.85)
+        for bt in (1,3): snare(Bt(bs+bt),.45)
+        if full:
+            for e8 in range(8): hat(Bt(bs+e8*.5),.05 if e8%2 else .03)
+        if bar%2==1: tom(Bt(bs+3),50,.35); tom(Bt(bs+3.5),45,.4)
+
+
+def piano(m,st,dur=1.0,amp=.1,pan=0.):
+    n=int((dur+.8)*SR); t=np.arange(n)/SR; f=hz(m); s=np.zeros(n)
+    for k in range(1,7): s+=np.sin(2*np.pi*f*k*1.0007**(k-1)*t)*np.exp(-t*(1.6+k*.9))/k
+    s[:100]*=np.linspace(0,1,100); put(s,st,pan,.5,amp)
+def drone(m,st,dur,amp=.05,det=.35):
+    n=int(dur*SR); t=np.arange(n)/SR; s=saw(m,n,6)+saw(m+det,n,6); e=np.minimum(1,t/.4)*np.minimum(1,(dur-t)/.3); put(lp(s,12)*e,st,-.3,.5,amp)
+# intro 0-4: YOU sitting
+pad([38,45,50,53],0,Bt(12.2),.06,1.5)
+for k,m in enumerate([62,65,69,65]): piano(m,Bt(k),.9,.07)
+kick(Bt(0),.4)
+# LATER 4-8: dark detuned drone + low piano
+drone(38,Bt(4),Bt(4),.06,.45)
+for k,m in enumerate([62,61,58,57]): piano(m-12,Bt(4+k),.9,.08,-.3)
+kick(Bt(4),.55); boom(Bt(4),.35,2)
+# NOW 8-12: bright, rising
+for k,m in enumerate([69,72,74,77,74,77,81,84]): piano(m,Bt(8+k*.5),.5,.06,.3)
+kick(Bt(8),.55); boom(Bt(8),.35,2); pad([53,57,60,65],Bt(8),Bt(4),.04,.3)
+# 12-16: one cut per beat
+for k,(r,q) in enumerate([(50,'m'),(46,'M'),(53,'M'),(50,'m')]):
+    kick(Bt(12+k),.8); stab([x+12 for x in tri(r,q)],Bt(12+k),.3,.1); whoosh(Bt(12+k),.12,.15)
+riser(Bt(13),Bt(3),.13)
+for k in range(8): snare(Bt(15+k*.125),.06+.2*k/8)
+# 16-20: YOU rises, pulse builds
+boom(Bt(16),.9,3); crash(Bt(16),.15)
+for bar in range(1):
+    pass
+for b in range(16,20):
+    kick(Bt(b),.7)
+    for e8 in range(2): bassn(38-12+(0 if b<18 else 3*(b%2)),Bt(b+e8*.5),BEAT*.4,.2)
+    hat(Bt(b+.5),.03+.01*(b-16))
+pad([50,53,57,62],Bt(16),Bt(4),.05,.3); riser(Bt(18),Bt(2),.15)
+# 20-28 drop / fight
+boom(Bt(20),1.0); crash(Bt(20),.22)
+groove(20,24)
+groove(24,28)
+# finale 28-34 (major, half time, lead)
+boom(Bt(27.85),.9,3); crash(Bt(27.85),.2,3)
+for bar,(r,q) in enumerate([(46,'M'),(48,'M')]):
+    bs=28+bar*3; pad([x+12 for x in tri(r,q)]+[r+19,r+24],Bt(bs),Bt(3.2),.1,.3); pad(tri(r-12,q),Bt(bs),Bt(3.2),.06,.3)
+    kick(Bt(bs),.9); snare(Bt(bs+1.5),.5); tom(Bt(bs+2.5),48,.4); bassn(r-12,Bt(bs),Bt(3),.25)
+for k,m in enumerate([74,77,79,81,79,81]): lead(m,Bt(28+k),BEAT*.95,.09)
+riser(Bt(32),Bt(2),.13)
+# title 34
+boom(Bt(34),1.1,5); crash(Bt(34),.25,4); pad([50,57,62,66,69],Bt(34),Bt(6)+.6,.1,.05); stab([62,66,69,74],Bt(34),.8,.14)
+for k,m in enumerate([74,78,81]): piano(m+12,Bt(35+k),1.2,.05)
+fadeall=np.ones(N)
+v=23.737; g0=int(Bt(v+0.06)*SR); g1=int(Bt(25)*SR)
+seg=np.full(g1-g0,.1); seg[:int(.05*SR)]=np.linspace(1,.1,int(.05*SR)); seg[-int(.03*SR):]=np.linspace(.1,1,int(.03*SR)); fadeall[g0:g1]=seg
+out*=fadeall[:,None]; rv*=fadeall[:,None]
+impact(Bt(22.3),.5); impact(Bt(23.737),1.6); boom(Bt(23.737),.8,2.5); whoosh(Bt(23.737)+.5,.5,.12)
+irn=int(2.4*SR); ti=np.arange(irn)/SR
+for c in range(2):
+    ir=rng.standard_normal(irn)*np.exp(-ti*2.6); ir[:int(.015*SR)]=0; ir/=np.sqrt((ir**2).sum())
+    L=1<<int(np.ceil(np.log2(N+irn))); out[:,c]+=np.fft.irfft(np.fft.rfft(rv[:,c],L)*np.fft.rfft(ir,L),L)[:N]*.8
+out[-int(.8*SR):]*=np.linspace(1,0,int(.8*SR))[:,None]
+out=np.tanh(out*1.8)/np.tanh(1.8); out/=np.abs(out).max()/0.9
+w=wave.open('/tmp/claude-0/s/801885956230/scratchpad/aud/two.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype('<i2').tobytes()); w.close()
+print(' '.join('%d:%.2f'%(b,np.sqrt((out[int(Bt(b)*SR):int(Bt(b+2)*SR)]**2).mean())) for b in range(0,40,2)))
