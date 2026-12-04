@@ -21,3 +21,14 @@ Ende ihr eigenes Spiegelbild. Schnitte auf jeden Beat bzw. alle 2 Beats, Treffer
 Lichtblitz, Kamerawackler und Partikeln. Eigener Track (`quelle/rise/fight.py`).
 
 Quelle: `quelle/rise/index.html` + `fight.js` (Choreografie in Beats), Rendern mit `shot.js`.
+
+---
+
+# „SEVEN TRAITS“ – Eigenschaften im Kampf (1080×1920, 42 s, 128 BPM)
+
+`seven-traits.mp4`: Sieben Figuren = sieben Eigenschaften. Gut: MOTIVATION (gelb, Blitz,
+weiße Sneaker), DISCIPLINE (blau, Uhr, Schulterpolster), FOCUS (türkis, Stirnband).
+Gegen sie: EGO (lila, Visier, Goldkette), FEAR (grün, Kapuze), DOUBT (grau, Brille),
+LAZINESS (braun, Mütze, Handy). Motivation legt los und brennt aus, Discipline übernimmt,
+zusammen mit Focus wird am Ende das Ego besiegt. Zeitlupen-Ramps bei großen Treffern,
+Tiefenunschärfe, durchgehende Gliedmaßen. Eigener Track (`quelle/seven-traits/traits_music.py`).
