@@ -32,3 +32,5 @@ Gegen sie: EGO (lila, Visier, Goldkette), FEAR (grün, Kapuze), DOUBT (grau, Bri
 LAZINESS (braun, Mütze, Handy). Motivation legt los und brennt aus, Discipline übernimmt,
 zusammen mit Focus wird am Ende das Ego besiegt. Zeitlupen-Ramps bei großen Treffern,
 Tiefenunschärfe, durchgehende Gliedmaßen. Eigener Track (`quelle/seven-traits/traits_music.py`).
+
+`seven-traits-tiktok.mp4`: gekürzte TikTok-Fassung (26 s), Schnitte auf den Beat aus der langen Version.
