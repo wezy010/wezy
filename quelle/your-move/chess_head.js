@@ -48,7 +48,7 @@ key.castShadow = false; scene.add(key); scene.add(key.target);
 const tint = new THREE.PointLight(0xffffff, 0, 3, 1.5); scene.add(tint);
 const rimL = new THREE.DirectionalLight(0xaabbdd, 0); scene.add(rimL); scene.add(rimL.target);
 // the pendant lamp: the one real light of the scene
-const TABLE_Y = 1.22;
+const TABLE_Y = 1.0;
 const lampL = new THREE.SpotLight(0xfff1dc, 0, 9, 0.62, 0.55, 1.4); lampL.position.set(0, 3.55, 0); lampL.target.position.set(0, 0, 0);
 lampL.castShadow = true; lampL.shadow.mapSize.set(2048, 2048); lampL.shadow.bias = -0.0003; lampL.shadow.radius = 3; lampL.shadow.camera.near = 0.5; scene.add(lampL); scene.add(lampL.target);
 const lampG = add(new THREE.Group(), 0, 3.6, 0);
@@ -77,9 +77,9 @@ const tableTop = add(new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.05,
 const metalM = new THREE.MeshPhysicalMaterial({ color: 0x18181b, roughness: 0.3, metalness: 1 });
 add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, TABLE_Y - 0.05, 24), metalM), 0, (TABLE_Y - 0.05) / 2, 0).castShadow = true;
 add(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.04, 64), metalM), 0, 0.02, 0).castShadow = true;
-const SEAT_Y = 0.66, SIT_X = 1.28;
+const SEAT_Y = 0.55, SIT_X = 1.55;
 const chairM = new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.5, sheen: 1, sheenColor: new THREE.Color(0x40404a), sheenRoughness: 0.5 });
-for (const s of [-1, 1]) { const g = add(new THREE.Group(), s * (SIT_X + 0.08), 0, 0); g.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+for (const s of [-1, 1]) { const g = add(new THREE.Group(), s * (SIT_X - 0.05), 0, 0); g.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
   add(rbox(0.62, 0.1, 0.58, 0.04, chairM), 0, SEAT_Y - 0.05, -0.02, g); add(rbox(0.62, 0.72, 0.08, 0.04, chairM), 0, SEAT_Y + 0.38, -0.3, g).rotation.x = -0.08;
   for (const lx of [-0.26, 0.26]) for (const lz of [-0.24, 0.2]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, SEAT_Y - 0.1, 8), metalM), lx, (SEAT_Y - 0.1) / 2, lz, g);
   g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); }

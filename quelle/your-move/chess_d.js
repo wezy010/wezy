@@ -3,35 +3,23 @@
 const sqW = (f, r) => sqPos(f, r).toArray();
 const HY = 2.02; // seated head height
 const SHOTS = [
-  [0, 'top', { h: 3.25, h1: 2.9, roll0: 0.5, roll1: 0.25, c: [0, 0, 0] }],
-  [2, 'fix', { c0: [3.7, 2.5, 4.7], c1: [3.3, 2.35, 4.2], p: [0, 1.45, 0], fov: 44, f: 'mid' }],
-  [4, 'fix', { c0: [DX - 2.6, 2.3, 2.8], c1: [DX - 2.3, 2.25, 2.5], p: [DX, 1.75, 0], fov: 34, f: DBT }],
-  [6, 'fix', { c0: [DX - 1.9, 2.15, 2.0], c1: [DX - 1.75, 2.12, 1.85], p: [DX, 1.85, 0], fov: 32, f: DBT }],
-  [8, 'fix', { c0: [-0.25, 1.42, -1.05], c1: [0.05, 1.42, -1.0], p: [0.12, BY + 0.04, 0.05], fov: 36, f: 'q' }],
-  [10, 'top', { h: 2.25, h1: 2.15, roll0: 0.2, roll1: 0.35, c: [0, 0, 0.1] }],
-  [12, 'fix', { c0: [YX + 2.3, 2.2, 2.5], c1: [YX + 2.1, 2.15, 2.3], p: [YX, 1.8, 0], fov: 32, f: YOU }],
-  [14, 'fix', { c0: [0.0, 1.52, 1.75], c1: [0.0, 1.5, 1.58], p: [0, TABLE_Y + 0.07, 0.6], fov: 30, f: 'clock' }],
-  [16, 'fix', { c0: [0.95, 1.45, -0.95], c1: [0.85, 1.43, -0.85], p: [0, BY + 0.04, 0], fov: 36, f: 'q' }],
-  [18, 'fix', { c0: [DX + 0.7, 2.35, -0.75], c1: [DX + 0.6, 2.3, -0.7], p: [YX, 1.8, 0], fov: 36, f: YOU }],
-  [20, 'fix', { c0: [YX + 2.2, 2.0, 2.6], c1: [YX + 1.7, 2.0, 2.0], p: [YX, 1.7, 0], fov: 36, f: YOU }],
-  [22, 'fix', { c0: [YX + 1.9, 2.1, 2.0], c1: [YX + 1.6, 2.05, 1.7], p: [YX, 1.95, 0], fov: 30, f: YOU }],
-  [24, 'fix', { c0: [-0.75, 1.36, 0.55], c1: [-0.7, 1.36, 0.5], p: [...sqW(3, 3)], fov: 34, f: 'q' }],
-  [25, 'fix', { c0: [DX - 1.8, 2.1, -2.0], c1: [DX - 1.7, 2.08, -1.9], p: [DX, 1.85, 0], fov: 32, f: DBT }],
-  [26, 'top', { h: 2.0, h1: 1.95, roll0: -0.2, roll1: -0.15, c: [0.15, 0, 0.3] }],
-  [27, 'fix', { c0: [0.0, 1.52, 1.6], c1: [0.0, 1.5, 1.52], p: [0, TABLE_Y + 0.07, 0.6], fov: 30, f: 'clock' }],
-  [28, 'fix', { c0: [-0.5, 1.4, -0.9], c1: [-0.45, 1.4, -0.85], p: [0.0, BY + 0.05, 0.15], fov: 36, f: 'q' }],
-  [29, 'fix', { c0: [DX - 2.1, 1.7, 1.7], c1: [DX - 2.0, 1.7, 1.6], p: [DX, 1.9, 0], fov: 34, f: DBT }],
-  [30, 'top', { h: 2.1, h1: 2.05, roll0: 0.1, roll1: 0.15, c: [0.2, 0, 0.25] }],
-  [31, 'fix', { c0: [-3.2, 1.0, 3.2], c1: [-3.1, 1.0, 3.1], p: [0, 1.5, 0], fov: 42, f: 'mid' }],
-  [32, 'fix', { c0: [-3.5, 2.4, -4.3], c1: [-3.15, 2.3, -3.85], p: [0, 1.5, 0], fov: 44, f: DBT }],
-  [34, 'fix', { c0: [YX + 1.9, 2.05, -2.0], c1: [YX + 1.75, 2.05, -1.85], p: [YX, 1.9, 0], fov: 30, f: YOU }],
-  [35, 'fix', { c0: [-0.42, 1.36, -0.75], c1: [-0.36, 1.36, -0.7], p: [...sqW(6, 6)], fov: 32, f: 'k' }],
-  [37.2, 'fix', { c0: [-0.9, 2.1, 1.6], c1: [-1.0, 2.1, 1.75], p: [DX, 1.85, 0], fov: 40, f: DBT }],
-  [39, 'top', { h: 1.75, h1: 1.62, roll0: 0.9, roll1: 1.0, c: [sqPos(6, 7).x - 0.1, 0, sqPos(6, 7).z - 0.05] }],
-  [41, 'path', { p0: [2.4, 2.6, 5.6], p1: [6.5, 8.5, 15.5], t0: [0, 1.4, 0], t1: [0, 1.0, -2], fov: 44 }],
-  [46, 'path', { p0: [-9, 6.5, 13], p1: [-5.5, 5.5, 14.5], t0: [0, 1.0, 0], t1: [0, 1.2, 0], fov: 44 }],
-  [50, 'fix', { c0: [YX + 0.6, 2.25, 2.6], c1: [YX + 0.5, 2.25, 2.3], p: [YX - 0.35, 1.95, 0.15], fov: 36, f: YOU }],
-  [54, 'top', { h: 2.7, h1: 3.0, roll0: 0.0, roll1: 0.06, c: [0, 0, 0] }],
+  [0, 'fix', { c0: [4.6, 3.3, 5.8], c1: [4.0, 3.0, 5.0], p: [0, 1.0, 0], fov: 40, f: 'mid' }],
+  [4, 'fix', { c0: [0.0, 1.7, 6.9], c1: [0.0, 1.65, 6.2], p: [0, 1.15, 0], fov: 50, f: 'mid' }],
+  [8, 'top', { h: BY + 1.75, h1: BY + 1.6, roll0: 0.0, roll1: 0.08, c: [0, 0, 0] }],
+  [12, 'fix', { c0: [DX + 1.7, 2.85, -2.0], c1: [DX + 1.5, 2.75, -1.8], p: [YX, 1.15, 0], fov: 40, f: YOU }],
+  [16, 'fix', { c0: [-4.3, 2.6, -4.9], c1: [-3.8, 2.4, -4.4], p: [0, 1.0, 0], fov: 40, f: 'mid' }],
+  [20, 'fix', { c0: [YX + 2.6, 1.9, 3.0], c1: [YX + 2.0, 1.8, 2.4], p: [YX, 1.25, 0], fov: 38, f: YOU }],
+  [24, 'fix', { c0: [0.0, 1.6, 5.8], c1: [0.0, 1.6, 5.4], p: [0, 1.1, 0], fov: 50, f: 'mid' }],
+  [26, 'top', { h: BY + 1.7, h1: BY + 1.6, roll0: 0.0, roll1: 0.05, c: [0, 0, 0] }],
+  [28, 'fix', { c0: [-3.7, 2.3, 2.9], c1: [-3.4, 2.2, 2.6], p: [0.4, 1.0, 0], fov: 42, f: 'mid' }],
+  [30, 'fix', { c0: [0.0, 1.6, 2.6], c1: [0.0, 1.55, 2.4], p: [0, 1.0, 0.15], fov: 38, f: 'board' }],
+  [32, 'fix', { c0: [DX - 2.4, 1.9, 2.6], c1: [DX - 2.1, 1.85, 2.3], p: [DX, 1.25, 0], fov: 40, f: DBT }],
+  [35, 'fix', { c0: [0.25, 1.35, -2.3], c1: [0.2, 1.33, -2.1], p: [0.2, BY + 0.08, 0], fov: 40, f: 'k' }],
+  [38, 'fix', { c0: [3.1, 2.4, 4.4], c1: [2.9, 2.3, 4.1], p: [0.3, 1.1, 0], fov: 42, f: 'mid' }],
+  [41, 'path', { p0: [2.6, 2.6, 5.8], p1: [6.5, 8.5, 15.5], t0: [0, 1.2, 0], t1: [0, 0.9, -2], fov: 44 }],
+  [46, 'path', { p0: [-9, 6.5, 13], p1: [-5.5, 5.5, 14.5], t0: [0, 1.0, 0], t1: [0, 1.1, 0], fov: 44 }],
+  [50, 'fix', { c0: [YX + 0.9, 2.2, 5.8], c1: [YX + 0.8, 2.15, 5.3], p: [YX + 0.05, 1.25, 0.75], fov: 40, f: YOU }],
+  [54, 'top', { h: BY + 1.9, h1: BY + 2.1, roll0: 0.0, roll1: 0.05, c: [0, 0, 0] }],
 ];
 const END = 60, DURATION = END * BEAT + 0.6;
 function headPos(a) { const v = new THREE.Vector3(); ACT[a].head.getWorldPosition(v); return v; }
@@ -113,12 +101,12 @@ function render(t) {
   if (window.DBG) { camera.position.set(...window.DBG.c); camera.lookAt(...window.DBG.t); camera.fov = window.DBG.f || 40; camera.updateProjectionMatrix(); }
   // focus
   const f = s[2].f; let fp;
-  if (s[1] === 'top') fp = V(s[2].c[0], BY, s[2].c[2]); else if (f === YOU || f === DBT) fp = headPos(f); else if (f === 'mid') fp = V(0, 1.4, 0); else if (f === 'clock') fp = V(0, TABLE_Y + 0.07, 0.6);
+  if (s[1] === 'top') fp = V(s[2].c[0], BY, s[2].c[2]); else if (f === YOU || f === DBT) fp = headPos(f); else if (f === 'mid') fp = V(0, 1.2, 0); else if (f === 'board') fp = V(0, BY, 0); else if (f === 'clock') fp = V(0, TABLE_Y + 0.07, 0.6);
   else if (f === 'k') fp = dK.g.position.clone(); else fp = tgt.clone();
   if (f === 'q') { // focus on the piece that is moving right now
     let best = null; for (const [mb, fr, to] of MOVES) if (vb > mb - 1.2 && vb < mb + 1.5) best = sqPos(...to).lerp(sqPos(...fr), 0.3); if (best) fp = best; }
   bokeh.uniforms.focus.value = camera.position.distanceTo(fp);
-  bokeh.uniforms.aperture.value = s[1] === 'path' ? 0.0003 : s[1] === 'top' ? 0.0012 : (f === 'q' || f === 'k' || f === 'clock') ? 0.006 : 0.0025;
+  bokeh.uniforms.aperture.value = s[1] === 'path' ? 0.0003 : s[1] === 'top' ? 0.0012 : (f === 'q' || f === 'k' || f === 'clock') ? 0.0035 : f === 'mid' ? 0.0008 : 0.001;
   const fa = f === DBT ? DBT : YOU; const hp = headPos(fa); const toCam = cam.clone().sub(hp).setY(0).normalize(); const sd = V(-toCam.z, 0, toCam.x);
   key.position.copy(hp).add(toCam.clone().multiplyScalar(3)).add(sd.multiplyScalar(2.0)).add(V(0, 3.5, 0)); key.target.position.copy(hp); key.intensity = (f === YOU || f === DBT) ? 5 * on : 0; key.angle = 0.3;
   rimL.position.copy(hp).add(toCam.clone().multiplyScalar(-6)).add(V(0, 3, 0)); rimL.target.position.copy(hp); rimL.intensity = 1.2 * on; rimL.color.set(fa === DBT ? 0xb48cff : 0xc8d4ee);
