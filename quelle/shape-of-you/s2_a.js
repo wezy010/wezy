@@ -51,10 +51,10 @@ const TX = {
   plain: pix(noisy([255, 255, 255], 0.12, 14)),
 };
 // per-face UV scaling so each block shows one texture tile
-function vgeo(w, h, d) {
+function vgeo(w, h, d, s = B) {
   const g = new THREE.BoxGeometry(w, h, d); const uv = g.attributes.uv;
   const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * dims[f][0] / B, uv.getY(i) * dims[f][1] / B); }
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * dims[f][0] / s, uv.getY(i) * dims[f][1] / s); }
   return g;
 }
 const MAT = {}; const mat = (tex, o = {}) => { const key = tex + JSON.stringify(o); if (!MAT[key]) MAT[key] = new THREE.MeshStandardMaterial({ map: TX[tex], roughness: 0.85, ...o }); return MAT[key]; };
